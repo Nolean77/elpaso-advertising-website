@@ -1378,25 +1378,6 @@ const structuredData = JSON.stringify({
     #back-to-top:hover { background: #7c74ff; }
 
     /* ===========================
-       LOADING SCREEN
-    =========================== */
-    #loader {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 99999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-    }
-    .loader-logo { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 0.75rem; opacity: 0; }
-    .loader-bar-wrap { width: 200px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
-    .loader-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 2px; width: 0%; transition: width 0.05s linear; }
-    .loader-pct { font-size: 0.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-
-    /* ===========================
        FLOATING WHATSAPP BUTTON
     =========================== */
     .whatsapp-float {
@@ -1498,16 +1479,6 @@ const structuredData = JSON.stringify({
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <!-- LOADING SCREEN -->
-  <div id="loader">
-    <div class="loader-logo">
-      <div class="nav-logo-icon" style="width:38px;height:38px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;color:#fff;letter-spacing:-.5px;">EP</div>
-      El Paso Advertising Solutions
-    </div>
-    <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
-    <div class="loader-pct" id="loader-pct">0%</div>
-  </div>
-
   <!-- SCROLL PROGRESS -->
   <div id="scroll-progress"></div>
 
@@ -1568,9 +1539,9 @@ const structuredData = JSON.stringify({
       </div>
 
       <h1 class="hero-title" id="hero-title">
-        <span class="word"><span class="word-inner">Your</span></span>
+        <span class="word"><span class="word-inner">Your</span></span>{' '}
         <span class="word"><span class="word-inner">Business,</span></span><br />
-        <span class="word"><span class="word-inner"><em>Amplified</em></span></span>
+        <span class="word"><span class="word-inner"><em>Amplified</em></span></span>{' '}
         <span class="word"><span class="word-inner">Online.</span></span>
       </h1>
 
@@ -1982,7 +1953,7 @@ const structuredData = JSON.stringify({
     <div class="container">
       <div class="section-label reveal">Get In Touch</div>
       <h2 class="section-title reveal">Let's Build <em>Something Great</em></h2>
-      <p class="section-sub reveal" style="margin-bottom:3rem;">Tell us about your business — we'll get back to you within one business day. Usually faster.</p>
+      <p class="section-sub reveal" style="margin-bottom:3rem;">Tell us about your business and we'll get back to you within one business day.</p>
       <div class="contact-grid">
         <div class="contact-info reveal-left">
           <div class="contact-detail">
@@ -1997,9 +1968,9 @@ const structuredData = JSON.stringify({
           <div class="contact-detail">
             <div class="contact-icon">📞</div>
             <div>
-              <div class="contact-detail-label">WhatsApp</div>
+              <div class="contact-detail-label">Call, text or WhatsApp</div>
               <div class="contact-detail-value">
-                <a href={LINKS.whatsapp} target="_blank" rel="noopener">{CONTACT.whatsappDisplay}</a>
+                <a href={`tel:+${CONTACT.whatsappNumber}`}>{CONTACT.whatsappDisplay}</a>
               </div>
             </div>
           </div>
@@ -2014,7 +1985,7 @@ const structuredData = JSON.stringify({
             <div class="contact-icon">⏱️</div>
             <div>
               <div class="contact-detail-label">Response Time</div>
-              <div class="contact-detail-value">Under 4 hours</div>
+              <div class="contact-detail-value">Within one business day</div>
             </div>
           </div>
           <div class="contact-socials">
@@ -2090,7 +2061,7 @@ const structuredData = JSON.stringify({
           <div class="form-success" id="form-success">
             <div class="form-success-icon">✅</div>
             <div class="form-success-title">Message Sent!</div>
-            <p class="form-success-sub">We'll get back to you within one business day.<br />Usually much faster — check your inbox!</p>
+            <p class="form-success-sub">We'll get back to you within one business day.<br />Keep an eye on your inbox.</p>
           </div>
         </div>
       </div>
@@ -2162,42 +2133,8 @@ const structuredData = JSON.stringify({
        and the onclick handlers above.
   =================================== -->
   <script is:inline>
-    // ===========================
-    // LOADER
-    // ===========================
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let progress = 0;
-    const loaderBar  = document.getElementById('loader-bar');
-    const loaderPct  = document.getElementById('loader-pct');
-    const loaderEl   = document.getElementById('loader');
-    const loaderLogo = document.querySelector('.loader-logo');
     const form = document.getElementById('contact-form');
-
-    gsap.to(loaderLogo, { opacity: 1, duration: 0.5, delay: 0.2 });
-
-    const loaderInterval = setInterval(() => {
-      progress = Math.min(100, progress + Math.random() * 15);
-      if (progress >= 100) {
-        progress = 100;
-        clearInterval(loaderInterval);
-        loaderBar.style.width = '100%';
-        loaderPct.textContent = '100%';
-        setTimeout(() => {
-          gsap.to(loaderEl, {
-            yPercent: -100,
-            duration: 0.8,
-            ease: 'power3.inOut',
-            onComplete: () => {
-              loaderEl.style.display = 'none';
-              initAnimations();
-            }
-          });
-        }, 300);
-      } else {
-        loaderBar.style.width = progress + '%';
-        loaderPct.textContent = Math.floor(progress) + '%';
-      }
-    }, 80);
 
     // ===========================
     // LENIS SMOOTH SCROLL
@@ -2321,7 +2258,7 @@ const structuredData = JSON.stringify({
     form?.addEventListener('submit', handleFormSubmit);
 
     // ===========================
-    // ANIMATIONS (after loader)
+    // ANIMATIONS (start as soon as the page loads)
     // ===========================
     function initAnimations() {
       gsap.registerPlugin(ScrollTrigger, TextPlugin);
@@ -2571,6 +2508,9 @@ const structuredData = JSON.stringify({
         clearTimeout(timeoutId);
       }
     }
+
+    // Start the page animations right away (no loading screen).
+    initAnimations();
   </script>
 </body>
 </html>
