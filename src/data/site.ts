@@ -1,7 +1,7 @@
 export const CONTACT = {
   email: 'carlos@elpasoadvertisingsolutions.com',
-  whatsappNumber: '526563882009',
-  whatsappDisplay: '+52 656 388 2009',
+  whatsappNumber: '19155199991',
+  whatsappDisplay: '(915) 519-9991',
   location: 'El Paso, TX · Serving the Americas',
 };
 
