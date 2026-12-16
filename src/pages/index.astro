@@ -1292,10 +1292,11 @@ const structuredData = JSON.stringify({
     .service-group:last-child { margin-bottom: 0; }
     .service-group-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.45rem; }
     .service-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-    .service-option {
+    .form-group .service-option {
       display: flex; align-items: center; gap: 0.6rem;
       background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 0.6rem 0.8rem; font-size: 0.85rem; color: var(--text); cursor: pointer;
+      padding: 0.6rem 0.8rem; font-size: 0.88rem; font-weight: 500; color: var(--text); cursor: pointer;
+      text-transform: none; letter-spacing: 0;
       transition: border-color 0.2s, background 0.2s;
     }
     .service-option:hover { border-color: var(--accent); }
