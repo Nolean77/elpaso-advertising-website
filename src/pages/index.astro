@@ -1285,24 +1285,37 @@ const structuredData = JSON.stringify({
     }
     .form-group select option { background: var(--bg-3); }
     .form-group textarea { resize: vertical; min-height: 120px; }
-    .service-picker { border: none; padding: 0; margin: 0 0 1rem; min-width: 0; }
-    .service-picker legend { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; padding: 0; }
     .service-hint { text-transform: none; letter-spacing: 0; font-weight: 500; }
-    .service-group { margin-bottom: 0.9rem; }
-    .service-group:last-child { margin-bottom: 0; }
-    .service-group-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.45rem; }
-    .service-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-    .form-group .service-option {
-      display: flex; align-items: center; gap: 0.6rem;
+    .service-dropdown { position: relative; }
+    .service-toggle {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
       background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 0.6rem 0.8rem; font-size: 0.88rem; font-weight: 500; color: var(--text); cursor: pointer;
-      text-transform: none; letter-spacing: 0;
-      transition: border-color 0.2s, background 0.2s;
+      padding: 0.75rem 1rem; color: var(--text); font-family: var(--font-body); font-size: 0.9rem;
+      text-align: left; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .service-option:hover { border-color: var(--accent); }
-    .service-option input { width: 1rem; height: 1rem; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
-    .service-option:has(input:checked) { border-color: var(--accent); background: var(--bg-3); }
-    .service-option:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(108,99,255,0.25); }
+    .service-toggle:focus-visible, .service-toggle[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(108,99,255,0.15); outline: none; }
+    .service-toggle-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .service-toggle-arrow { flex-shrink: 0; color: var(--text-muted); transition: transform 0.2s; }
+    .service-toggle[aria-expanded="true"] .service-toggle-arrow { transform: rotate(180deg); }
+    .service-panel {
+      margin-top: 0.4rem; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.4rem; max-height: 340px; overflow-y: auto; overscroll-behavior: contain;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .service-panel[hidden] { display: none; }
+    .service-group-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); padding: 0.65rem 0.6rem 0.3rem; }
+    .form-group .service-option {
+      display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.6rem; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 500; color: var(--text); text-transform: none; letter-spacing: 0;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .form-group .service-option:hover { background: var(--bg-3); }
+    .form-group .service-option input { width: 1rem; height: 1rem; padding: 0; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
+    .service-done {
+      display: block; width: 100%; margin-top: 0.4rem; padding: 0.6rem; border-radius: 8px;
+      background: var(--bg-3); color: var(--accent); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .service-done:hover { background: var(--accent); color: #fff; }
     .form-submit {
       width: 100%;
       padding: 1rem;
@@ -1454,7 +1467,6 @@ const structuredData = JSON.stringify({
       .preview-paws { object-position: 50% 26%; }
       .services-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
-      .service-options { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; gap: 2rem; }
       .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
       .process-steps { grid-template-columns: 1fr 1fr; }
@@ -2058,11 +2070,15 @@ const structuredData = JSON.stringify({
                 </select>
               </div>
             </div>
-            <fieldset class="form-group service-picker" id="f-services">
-              <legend>Services Needed <span class="service-hint">(select all that apply)</span></legend>
-              <div class="service-group">
-                <div class="service-group-title">Digital Marketing &amp; Creative Services</div>
-                <div class="service-options">
+            <div class="form-group">
+              <label id="f-services-label" for="f-services-toggle">Services Needed <span class="service-hint">(select all that apply)</span></label>
+              <div class="service-dropdown" id="f-services">
+                <button type="button" class="service-toggle" id="f-services-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="f-services-panel">
+                  <span class="service-toggle-text" data-placeholder="— Select services —">— Select services —</span>
+                  <svg class="service-toggle-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="service-panel" id="f-services-panel" role="group" aria-labelledby="f-services-label" hidden>
+                  <div class="service-group-title">Digital Marketing &amp; Creative Services</div>
                   <label class="service-option">
                     <input type="checkbox" name="services" value="Social Media Management" />
                     <span>Social Media Management</span>
@@ -2075,11 +2091,7 @@ const structuredData = JSON.stringify({
                     <input type="checkbox" name="services" value="Content Creation" />
                     <span>Content Creation</span>
                   </label>
-                </div>
-              </div>
-              <div class="service-group">
-                <div class="service-group-title">Business Growth &amp; Intelligence</div>
-                <div class="service-options">
+                  <div class="service-group-title">Business Growth &amp; Intelligence</div>
                   <label class="service-option">
                     <input type="checkbox" name="services" value="Business Intelligence &amp; Business Analysis" />
                     <span>Business Intelligence &amp; Business Analysis</span>
@@ -2092,11 +2104,7 @@ const structuredData = JSON.stringify({
                     <input type="checkbox" name="services" value="E-commerce &amp; Marketplace Solutions" />
                     <span>E-commerce &amp; Marketplace Solutions</span>
                   </label>
-                </div>
-              </div>
-              <div class="service-group">
-                <div class="service-group-title">Other Solutions</div>
-                <div class="service-options">
+                  <div class="service-group-title">Other Solutions</div>
                   <label class="service-option">
                     <input type="checkbox" name="services" value="Full-Service Marketing Package" />
                     <span>Full-Service Marketing Package</span>
@@ -2109,9 +2117,10 @@ const structuredData = JSON.stringify({
                     <input type="checkbox" name="services" value="Other / Not Sure Yet" />
                     <span>Other / Not Sure Yet</span>
                   </label>
+                  <button type="button" class="service-done" id="f-services-done">Done</button>
                 </div>
               </div>
-            </fieldset>
+            </div>
             <div class="form-group">
               <label for="f-message">Message *</label>
               <textarea id="f-message" name="message" required aria-required="true" placeholder="Tell us about your business and what you're looking for..."></textarea>
@@ -2322,6 +2331,35 @@ const structuredData = JSON.stringify({
     });
 
     form?.addEventListener('submit', handleFormSubmit);
+
+    // Services dropdown (several picks allowed)
+    (() => {
+      const wrap = document.getElementById('f-services');
+      const toggle = document.getElementById('f-services-toggle');
+      const panel = document.getElementById('f-services-panel');
+      const done = document.getElementById('f-services-done');
+      if (!wrap || !toggle || !panel) return;
+      const text = toggle.querySelector('.service-toggle-text');
+      const boxes = Array.from(panel.querySelectorAll('input[name="services"]'));
+      const setOpen = (open) => {
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+      const updateText = () => {
+        const picked = boxes.filter((b) => b.checked).map((b) => b.value);
+        if (!picked.length) text.textContent = text.dataset.placeholder;
+        else if (picked.length <= 2) text.textContent = picked.join(', ');
+        else text.textContent = `${picked[0]} + ${picked.length - 1} more`;
+      };
+      toggle.addEventListener('click', () => setOpen(panel.hidden));
+      done?.addEventListener('click', () => { setOpen(false); toggle.focus(); });
+      boxes.forEach((b) => b.addEventListener('change', updateText));
+      document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+      wrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); setOpen(false); toggle.focus(); }
+      });
+      form?.addEventListener('reset', () => setTimeout(() => { updateText(); setOpen(false); }, 0));
+    })();
 
     // ===========================
     // ANIMATIONS (start as soon as the page loads)
