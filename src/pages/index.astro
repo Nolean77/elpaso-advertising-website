@@ -1285,6 +1285,23 @@ const structuredData = JSON.stringify({
     }
     .form-group select option { background: var(--bg-3); }
     .form-group textarea { resize: vertical; min-height: 120px; }
+    .service-picker { border: none; padding: 0; margin: 0 0 1rem; min-width: 0; }
+    .service-picker legend { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; padding: 0; }
+    .service-hint { text-transform: none; letter-spacing: 0; font-weight: 500; }
+    .service-group { margin-bottom: 0.9rem; }
+    .service-group:last-child { margin-bottom: 0; }
+    .service-group-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.45rem; }
+    .service-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .service-option {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.6rem 0.8rem; font-size: 0.85rem; color: var(--text); cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .service-option:hover { border-color: var(--accent); }
+    .service-option input { width: 1rem; height: 1rem; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
+    .service-option:has(input:checked) { border-color: var(--accent); background: var(--bg-3); }
+    .service-option:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(108,99,255,0.25); }
     .form-submit {
       width: 100%;
       padding: 1rem;
@@ -1436,6 +1453,7 @@ const structuredData = JSON.stringify({
       .preview-paws { object-position: 50% 26%; }
       .services-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
+      .service-options { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; gap: 2rem; }
       .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
       .process-steps { grid-template-columns: 1fr 1fr; }
@@ -2005,7 +2023,7 @@ const structuredData = JSON.stringify({
         <div class="contact-form-wrap reveal-right">
           <form id="contact-form" novalidate>
           <div id="form-fields">
-            <div class="contact-form-title">Send Us a Message</div>
+            <div class="contact-form-title">Request Your Free Consultation</div>
             <p class="contact-form-sub">Fill out the form and we'll be in touch shortly. We respond in both English and Español.</p>
             <div class="form-row">
               <div class="form-group">
@@ -2016,6 +2034,10 @@ const structuredData = JSON.stringify({
                 <label for="f-email">Email *</label>
                 <input type="email" id="f-email" name="email" required aria-required="true" placeholder="your@email.com" autocomplete="email" />
               </div>
+            </div>
+            <div class="form-group">
+              <label for="f-business">Business / Company Name</label>
+              <input type="text" id="f-business" name="business" placeholder="Your business or company" autocomplete="organization" />
             </div>
             <div class="form-row">
               <div class="form-group">
@@ -2035,17 +2057,60 @@ const structuredData = JSON.stringify({
                 </select>
               </div>
             </div>
-            <div class="form-group">
-              <label for="f-service">Service Needed</label>
-              <select id="f-service" name="service">
-                <option value="">— Select a service —</option>
-                <option>Social Media Management</option>
-                <option>Website Development</option>
-                <option>Content Creation</option>
-                <option>Full Package (All Three)</option>
-                <option>Other / Not Sure Yet</option>
-              </select>
-            </div>
+            <fieldset class="form-group service-picker" id="f-services">
+              <legend>Services Needed <span class="service-hint">(select all that apply)</span></legend>
+              <div class="service-group">
+                <div class="service-group-title">Digital Marketing &amp; Creative Services</div>
+                <div class="service-options">
+                  <label class="service-option">
+                    <input type="checkbox" name="services" value="Social Media Management" />
+                    <span>Social Media Management</span>
+                  </label>
+                  <label class="service-option">
+                    <input type="checkbox" name="services" value="Website Development" />
+                    <span>Website Development</span>
+                  </label>
+                  <label class="service-option">
+                    <input type="checkbox" name="services" value="Content Creation" />
+                    <span>Content Creation</span>
+                  </label>
+                </div>
+              </div>
+              <div class="service-group">
+                <div class="service-group-title">Business Growth &amp; Intelligence</div>
+                <div class="service-options">
+                  <label class="service-option">
+                    <input type="checkbox" name="services" value="Business Intelligence &amp; Business Analysis" />
+                    <span>Business Intelligence &amp; Business Analysis</span>
+                  </label>
+                  <label class="service-option">
+                    <input type="checkbox" name="services" value="Strategic Growth &amp; Business Consulting" />
+                    <span>Strategic Growth &amp; Business Consulting</span>
+                  </label>
+                  <label class="service-option">
+                    <input type="checkbox" name="services" value="E-commerce &amp; Marketplace Solutions" />
+                    <span>E-commerce &amp; Marketplace Solutions</span>
+                  </label>
+                </div>
+              </div>
+              <div class="service-group">
+                <div class="service-group-title">Other Solutions</div>
+                <div class="service-options">
+                  <label class="service-option">
+                    <input type="checkbox" name="services" value="Full-Service Marketing Package" />
+                    <span>Full-Service Marketing Package</span>
+                  </label>
+                  <label class="service-option">
+                    <input type="checkbox" name="services" value="Customized Business Solutions" />
+                    <span>Customized Business Solutions</span>
+                  </label>
+                  <label class="service-option">
+                    <input type="checkbox" name="services" value="Other / Not Sure Yet" />
+                    <span>Other / Not Sure Yet</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
             <div class="form-group">
               <label for="f-message">Message *</label>
               <textarea id="f-message" name="message" required aria-required="true" placeholder="Tell us about your business and what you're looking for..."></textarea>
@@ -2054,7 +2119,7 @@ const structuredData = JSON.stringify({
             <!-- Honeypot spam field — hidden from users -->
             <input type="text" id="f-gotcha" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
             <button class="form-submit" id="form-submit" type="submit">
-              Send Message →
+              Request Free Consultation →
             </button>
           </div>
           </form>
@@ -2470,7 +2535,9 @@ const structuredData = JSON.stringify({
             email:   document.getElementById('f-email').value,
             phone:   document.getElementById('f-phone').value,
             country: document.getElementById('f-country').value,
-            service: document.getElementById('f-service').value,
+            business: document.getElementById('f-business').value,
+            services: Array.from(document.querySelectorAll('#f-services input[name="services"]:checked'))
+              .map((box) => box.value).join(', ') || 'None selected',
             message: document.getElementById('f-message').value,
           }),
         });
@@ -2501,7 +2568,7 @@ const structuredData = JSON.stringify({
           : 'Network issue or server error. Please try again in a moment.';
         errorEl.style.display = 'block';
         setTimeout(() => {
-          btn.textContent = 'Send Message →';
+          btn.textContent = 'Request Free Consultation →';
           btn.style.background = '';
         }, 3000);
       } finally {
