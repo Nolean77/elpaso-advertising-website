@@ -2575,12 +2575,16 @@ const structuredData = JSON.stringify({
             phone:   document.getElementById('f-phone').value,
             country: document.getElementById('f-country').value,
             business: document.getElementById('f-business').value,
-            services: Array.from(document.querySelectorAll('#f-services input[name="services"]:checked'))
+            service: Array.from(document.querySelectorAll('#f-services input[name="services"]:checked'))
               .map((box) => box.value).join(', ') || 'None selected',
             message: document.getElementById('f-message').value,
           }),
         });
-        if (!response.ok) throw new Error('Form submission error');
+        const result = await response.json().catch(() => null);
+        if (!response.ok || !result || result.success !== true) {
+          console.error('Web3Forms did not accept the submission', response.status, result);
+          throw new Error((result && result.message) || 'Form submission error');
+        }
         trackEvent('form_submit_success', { source: 'contact_form' });
         form?.reset();
 
